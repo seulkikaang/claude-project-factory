@@ -1,0 +1,18 @@
+# 개인 설정
+.claude/settings.local.json
+.claude/logs/
+
+# dev docs (작업 중인 것은 커밋하지 않음)
+dev/active/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

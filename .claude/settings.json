@@ -1,0 +1,77 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/skill-activator.sh",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/edit-tracker.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/build-checker.sh",
+            "timeout": 30000
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "자가 점검: 1) Output 규칙 준수 여부 확인 (.claude/skills/output-rules/SKILL.md 참조). 2) 수정된 파일에 에러 핸들링이 필요한 패턴(try-catch, async, DB 호출)이 있다면 적절히 처리했는지 확인. 문제가 있으면 수정하고, 없으면 간단히 확인 완료라고 응답."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '=== Project Factory Session ===' && date && echo '---' && if [ -d dev/active ]; then echo 'Active tasks:' && ls dev/active/ 2>/dev/null || echo '(none)'; else echo 'No active tasks'; fi && echo '---' && git status --short 2>/dev/null || echo 'Not a git repo'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm test*)",
+      "Bash(npx skills*)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(mkdir *)",
+      "Bash(echo *)",
+      "Bash(date*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)*",
+      "Bash(sudo *)"
+    ]
+  },
+  "env": {
+    "PROJECT_FACTORY_VERSION": "1.0.0"
+  }
+}
